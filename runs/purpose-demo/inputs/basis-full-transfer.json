@@ -1,0 +1,20 @@
+{
+  "body": {
+    "version": 1,
+    "id": "basis-full-transfer-001",
+    "authority": "purpose-adjudicator",
+    "route": "shared-intake",
+    "purpose": "full-transfer",
+    "issuedAt": 1800000001000,
+    "from": 1799999990000,
+    "until": 1800000600000,
+    "fields": [
+      "case-number"
+    ],
+    "mandatory": [
+      "case-number"
+    ],
+    "note": "完整移送用途核定：案号属职责内必需资料，仅限完整移送卷宗使用。"
+  },
+  "signature": "iPXpEVFl5k8fOSQWc8053akwYcQlTyXunSz6DdKUJX4zGAL9RIlV0joX6DJeyqpNgyO5AyDV5jtmpniQpdMuCA"
+}

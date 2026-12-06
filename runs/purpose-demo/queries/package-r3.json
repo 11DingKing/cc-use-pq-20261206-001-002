@@ -1,0 +1,367 @@
+{
+  "version": 1,
+  "registry": {
+    "version": 1,
+    "workspace": "purpose-governed-cooperation",
+    "fields": [
+      {
+        "name": "case-number",
+        "class": "case"
+      },
+      {
+        "name": "internal-note",
+        "class": "restricted"
+      },
+      {
+        "name": "receipt-number",
+        "class": "public"
+      },
+      {
+        "name": "rect-category",
+        "class": "public"
+      },
+      {
+        "name": "rect-deadline",
+        "class": "public"
+      }
+    ],
+    "routes": [
+      {
+        "id": "independent-return",
+        "sender": "duty-coordinator",
+        "recipient": "return-desk",
+        "target": {
+          "origin": "https://return.admin.test",
+          "path": "/ack"
+        },
+        "pin": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "classes": [
+          "public"
+        ],
+        "mandatory": [],
+        "scenarios": [
+          "routine"
+        ]
+      },
+      {
+        "id": "shared-intake",
+        "sender": "duty-coordinator",
+        "recipient": "administrative-intake",
+        "target": {
+          "origin": "https://intake.admin.test",
+          "path": "/filing"
+        },
+        "pin": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "classes": [
+          "case",
+          "public"
+        ],
+        "mandatory": [],
+        "scenarios": [
+          "routine"
+        ]
+      }
+    ],
+    "collectors": [
+      {
+        "id": "intake-collector",
+        "key": "MCowBQYDK2VwAyEAR4DLdbu39JRCyquRtJP1JmPdKcymysZDND_6TWsDe9s",
+        "routes": [
+          "independent-return",
+          "shared-intake"
+        ],
+        "from": 1799999990000,
+        "until": 1800100000000
+      }
+    ],
+    "purposeAuthorities": [
+      {
+        "id": "purpose-adjudicator",
+        "key": "MCowBQYDK2VwAyEAGe7aleDrJVSHqKaM23cQ-wk_gdhc5qymyv_FedNdmSk"
+      }
+    ]
+  },
+  "active": {
+    "version": 1,
+    "id": "initial-purpose",
+    "rules": [
+      {
+        "route": "independent-return",
+        "target": {
+          "origin": "https://return.admin.test",
+          "path": "/ack"
+        },
+        "pin": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "method": "POST",
+        "minTls": "1.3",
+        "mutual": true,
+        "fields": [
+          "receipt-number"
+        ],
+        "enabled": true
+      },
+      {
+        "route": "shared-intake",
+        "target": {
+          "origin": "https://intake.admin.test",
+          "path": "/filing"
+        },
+        "pin": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "method": "POST",
+        "minTls": "1.3",
+        "mutual": true,
+        "fields": [
+          "case-number",
+          "rect-category",
+          "rect-deadline"
+        ],
+        "enabled": true
+      }
+    ]
+  },
+  "candidate": {
+    "version": 1,
+    "id": "purpose-governed-v2",
+    "rules": [
+      {
+        "route": "independent-return",
+        "target": {
+          "origin": "https://return.admin.test",
+          "path": "/ack"
+        },
+        "pin": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+        "method": "POST",
+        "minTls": "1.3",
+        "mutual": true,
+        "fields": [
+          "receipt-number"
+        ],
+        "enabled": true
+      },
+      {
+        "route": "shared-intake",
+        "target": {
+          "origin": "https://intake.admin.test",
+          "path": "/filing"
+        },
+        "pin": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+        "method": "POST",
+        "minTls": "1.3",
+        "mutual": true,
+        "fields": [
+          "case-number",
+          "rect-category",
+          "rect-deadline"
+        ],
+        "enabled": true
+      }
+    ]
+  },
+  "review": "cf26670759473d5270354a37ce182bde4a835c24c9aba05ca87491a733a6b666",
+  "reviewedAt": 1800000045000,
+  "stagedAt": 1800000040000,
+  "window": {
+    "from": 1800000000000,
+    "through": 1800000045000
+  },
+  "packets": [
+    {
+      "body": {
+        "version": 1,
+        "id": "wave-clean-v2",
+        "registry": "a3d60797668d679d12aebe5e4d20f5cd93459141e5fa3e0dd900b28e9c8f8e57",
+        "collector": "intake-collector",
+        "policy": "454586d21bec94e83bfa1ea7684f791a5fae14f5049bbe58fbf3db0fb964ac24",
+        "issuedAt": 1800000043000,
+        "exchanges": [
+          {
+            "id": "ok-01",
+            "route": "shared-intake",
+            "scenario": "routine",
+            "capturedAt": 1800000041000,
+            "hops": [
+              {
+                "target": {
+                  "origin": "https://intake.admin.test",
+                  "path": "/filing"
+                },
+                "method": "POST",
+                "elapsedMs": 1,
+                "state": "transmitted",
+                "tls": {
+                  "version": "1.3",
+                  "pin": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                  "peerVerified": true,
+                  "clientVerified": true
+                },
+                "fields": [
+                  "case-number"
+                ],
+                "response": {
+                  "result": "accepted",
+                  "next": null
+                }
+              }
+            ],
+            "purpose": "full-transfer"
+          },
+          {
+            "id": "ok-02",
+            "route": "shared-intake",
+            "scenario": "routine",
+            "capturedAt": 1800000041500,
+            "hops": [
+              {
+                "target": {
+                  "origin": "https://intake.admin.test",
+                  "path": "/filing"
+                },
+                "method": "POST",
+                "elapsedMs": 1,
+                "state": "transmitted",
+                "tls": {
+                  "version": "1.3",
+                  "pin": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+                  "peerVerified": true,
+                  "clientVerified": true
+                },
+                "fields": [
+                  "rect-category",
+                  "rect-deadline"
+                ],
+                "response": {
+                  "result": "accepted",
+                  "next": null
+                }
+              }
+            ],
+            "purpose": "rectification-notice"
+          },
+          {
+            "id": "ok-03",
+            "route": "independent-return",
+            "scenario": "routine",
+            "capturedAt": 1800000042000,
+            "hops": [
+              {
+                "target": {
+                  "origin": "https://return.admin.test",
+                  "path": "/ack"
+                },
+                "method": "POST",
+                "elapsedMs": 1,
+                "state": "transmitted",
+                "tls": {
+                  "version": "1.3",
+                  "pin": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+                  "peerVerified": true,
+                  "clientVerified": true
+                },
+                "fields": [
+                  "receipt-number"
+                ],
+                "response": {
+                  "result": "accepted",
+                  "next": null
+                }
+              }
+            ],
+            "purpose": "return-receipt"
+          }
+        ]
+      },
+      "signature": "vPsBKJcIpdAfj-LKECpuXwZ2MvWNg0GWJQ7j6bYdrmRsDol0sHzKs0j756s4vqHKJ3VojHOzUDXdrUQTrzJgCg"
+    }
+  ],
+  "bindings": {
+    "active": [],
+    "basis": [
+      "59cf93f1bdde81c838d4510f1b43269555f6bf148f223e994263112562649027",
+      "11d8795f32ff372cef30c290fb4942ac016258aecaf12f9ff40eb057163c7a1f",
+      "e6a72ba1b1a7abcdf5108eecdb40fa9b61cd6ecc9a77fa98f50b14f2cd9760d3"
+    ],
+    "candidate": [
+      [
+        "256704973eca02624507008c021ea54fb26f65c333c4e2b507eb0f120026f990",
+        "ok-01"
+      ],
+      [
+        "256704973eca02624507008c021ea54fb26f65c333c4e2b507eb0f120026f990",
+        "ok-02"
+      ],
+      [
+        "256704973eca02624507008c021ea54fb26f65c333c4e2b507eb0f120026f990",
+        "ok-03"
+      ]
+    ]
+  },
+  "basisBindings": [
+    "59cf93f1bdde81c838d4510f1b43269555f6bf148f223e994263112562649027",
+    "11d8795f32ff372cef30c290fb4942ac016258aecaf12f9ff40eb057163c7a1f",
+    "e6a72ba1b1a7abcdf5108eecdb40fa9b61cd6ecc9a77fa98f50b14f2cd9760d3"
+  ],
+  "basisPackets": [
+    {
+      "body": {
+        "version": 1,
+        "id": "basis-full-transfer-001",
+        "authority": "purpose-adjudicator",
+        "route": "shared-intake",
+        "purpose": "full-transfer",
+        "issuedAt": 1800000001000,
+        "from": 1799999990000,
+        "until": 1800000600000,
+        "fields": [
+          "case-number"
+        ],
+        "mandatory": [
+          "case-number"
+        ],
+        "note": "完整移送用途核定：案号属职责内必需资料，仅限完整移送卷宗使用。"
+      },
+      "signature": "iPXpEVFl5k8fOSQWc8053akwYcQlTyXunSz6DdKUJX4zGAL9RIlV0joX6DJeyqpNgyO5AyDV5jtmpniQpdMuCA"
+    },
+    {
+      "body": {
+        "version": 1,
+        "id": "basis-return-receipt-001",
+        "authority": "purpose-adjudicator",
+        "route": "independent-return",
+        "purpose": "return-receipt",
+        "issuedAt": 1800000001100,
+        "from": 1799999990000,
+        "until": 1800000600000,
+        "fields": [
+          "receipt-number"
+        ],
+        "mandatory": [
+          "receipt-number"
+        ],
+        "note": "独立路线回函用途核定：回执编号为该路线唯一字段。"
+      },
+      "signature": "V9jDQ_HTFlXfN4_0yjJX3HqBG81gEOoCB4YkIcBu4ewRHnBaSZRZmAIMw6eSx3BXSWEmKSkaIOHQI47Hq_cCBg"
+    },
+    {
+      "body": {
+        "version": 1,
+        "id": "basis-rectification-notice-001",
+        "authority": "purpose-adjudicator",
+        "route": "shared-intake",
+        "purpose": "rectification-notice",
+        "issuedAt": 1800000001200,
+        "from": 1799999990000,
+        "until": 1800000600000,
+        "fields": [
+          "rect-category",
+          "rect-deadline"
+        ],
+        "mandatory": [
+          "rect-category",
+          "rect-deadline"
+        ],
+        "note": "整改通知用途核定：仅可见整改类别与期限；NOTE-MARKER-7Q2X 该内部说明不对普通例行验证角色展开。"
+      },
+      "signature": "UwL5t8ECix7SoMF7Di4FAV_ShRBiX5C47akznKV3uWVLagbWZxP9bA5QlIsh2sV-JPu0QJgApNIITQ3e6llgCw"
+    }
+  ]
+}

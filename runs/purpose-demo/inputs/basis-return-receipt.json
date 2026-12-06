@@ -1,0 +1,20 @@
+{
+  "body": {
+    "version": 1,
+    "id": "basis-return-receipt-001",
+    "authority": "purpose-adjudicator",
+    "route": "independent-return",
+    "purpose": "return-receipt",
+    "issuedAt": 1800000001100,
+    "from": 1799999990000,
+    "until": 1800000600000,
+    "fields": [
+      "receipt-number"
+    ],
+    "mandatory": [
+      "receipt-number"
+    ],
+    "note": "独立路线回函用途核定：回执编号为该路线唯一字段。"
+  },
+  "signature": "V9jDQ_HTFlXfN4_0yjJX3HqBG81gEOoCB4YkIcBu4ewRHnBaSZRZmAIMw6eSx3BXSWEmKSkaIOHQI47Hq_cCBg"
+}

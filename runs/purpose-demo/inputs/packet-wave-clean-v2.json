@@ -1,0 +1,107 @@
+{
+  "body": {
+    "version": 1,
+    "id": "wave-clean-v2",
+    "registry": "a3d60797668d679d12aebe5e4d20f5cd93459141e5fa3e0dd900b28e9c8f8e57",
+    "collector": "intake-collector",
+    "policy": "454586d21bec94e83bfa1ea7684f791a5fae14f5049bbe58fbf3db0fb964ac24",
+    "issuedAt": 1800000043000,
+    "exchanges": [
+      {
+        "id": "ok-01",
+        "route": "shared-intake",
+        "scenario": "routine",
+        "capturedAt": 1800000041000,
+        "hops": [
+          {
+            "target": {
+              "origin": "https://intake.admin.test",
+              "path": "/filing"
+            },
+            "method": "POST",
+            "elapsedMs": 1,
+            "state": "transmitted",
+            "tls": {
+              "version": "1.3",
+              "pin": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "peerVerified": true,
+              "clientVerified": true
+            },
+            "fields": [
+              "case-number"
+            ],
+            "response": {
+              "result": "accepted",
+              "next": null
+            }
+          }
+        ],
+        "purpose": "full-transfer"
+      },
+      {
+        "id": "ok-02",
+        "route": "shared-intake",
+        "scenario": "routine",
+        "capturedAt": 1800000041500,
+        "hops": [
+          {
+            "target": {
+              "origin": "https://intake.admin.test",
+              "path": "/filing"
+            },
+            "method": "POST",
+            "elapsedMs": 1,
+            "state": "transmitted",
+            "tls": {
+              "version": "1.3",
+              "pin": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "peerVerified": true,
+              "clientVerified": true
+            },
+            "fields": [
+              "rect-category",
+              "rect-deadline"
+            ],
+            "response": {
+              "result": "accepted",
+              "next": null
+            }
+          }
+        ],
+        "purpose": "rectification-notice"
+      },
+      {
+        "id": "ok-03",
+        "route": "independent-return",
+        "scenario": "routine",
+        "capturedAt": 1800000042000,
+        "hops": [
+          {
+            "target": {
+              "origin": "https://return.admin.test",
+              "path": "/ack"
+            },
+            "method": "POST",
+            "elapsedMs": 1,
+            "state": "transmitted",
+            "tls": {
+              "version": "1.3",
+              "pin": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+              "peerVerified": true,
+              "clientVerified": true
+            },
+            "fields": [
+              "receipt-number"
+            ],
+            "response": {
+              "result": "accepted",
+              "next": null
+            }
+          }
+        ],
+        "purpose": "return-receipt"
+      }
+    ]
+  },
+  "signature": "vPsBKJcIpdAfj-LKECpuXwZ2MvWNg0GWJQ7j6bYdrmRsDol0sHzKs0j756s4vqHKJ3VojHOzUDXdrUQTrzJgCg"
+}

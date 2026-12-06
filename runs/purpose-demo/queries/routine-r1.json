@@ -1,0 +1,98 @@
+{
+  "review": "68e1b73a56ff26874baa25402998a9002ab3380c0113a59337952ba0818d36a5",
+  "reviewAt": 1800000015000,
+  "role": "routine-verifier",
+  "projection": "routine-scenario facts only; purpose basis notes, field allowlists and finding details are withheld",
+  "window": {
+    "from": 1800000000000,
+    "through": 1800000015000
+  },
+  "blockers": [
+    "shared-intake"
+  ],
+  "routes": [
+    {
+      "route": "independent-return",
+      "recipient": "return-desk",
+      "blocked": false,
+      "routine": {
+        "required": true,
+        "status": "observed-safe",
+        "sample": 1,
+        "tally": {
+          "confirmed": 1,
+          "unconfirmed": 0,
+          "violation": 0
+        },
+        "entries": [
+          {
+            "batch": "69463ac5193a1701caa0e5c37d6a6099cd000f6dbb2b185ad806e1881ddb859b",
+            "collector": "intake-collector",
+            "exchange": "ex-05",
+            "at": 1800000007000,
+            "outcome": "confirmed",
+            "terminal": "accepted",
+            "codes": []
+          }
+        ]
+      }
+    },
+    {
+      "route": "shared-intake",
+      "recipient": "administrative-intake",
+      "blocked": true,
+      "routine": {
+        "required": true,
+        "status": "observed-safe",
+        "sample": 2,
+        "tally": {
+          "confirmed": 2,
+          "unconfirmed": 2,
+          "violation": 0
+        },
+        "entries": [
+          {
+            "batch": "5b7362ec62695591e77f209b68411250f79c1bb4cbe41e6a617a8a9d2a13c5b7",
+            "collector": "intake-collector",
+            "exchange": "ex-01",
+            "at": 1800000005000,
+            "outcome": "confirmed",
+            "terminal": "accepted",
+            "codes": []
+          },
+          {
+            "batch": "5b7362ec62695591e77f209b68411250f79c1bb4cbe41e6a617a8a9d2a13c5b7",
+            "collector": "intake-collector",
+            "exchange": "ex-02",
+            "at": 1800000005500,
+            "outcome": "unconfirmed",
+            "terminal": "accepted",
+            "codes": [
+              "purpose-basis-missing"
+            ]
+          },
+          {
+            "batch": "5b7362ec62695591e77f209b68411250f79c1bb4cbe41e6a617a8a9d2a13c5b7",
+            "collector": "intake-collector",
+            "exchange": "ex-03",
+            "at": 1800000006000,
+            "outcome": "confirmed",
+            "terminal": "accepted",
+            "codes": []
+          },
+          {
+            "batch": "69463ac5193a1701caa0e5c37d6a6099cd000f6dbb2b185ad806e1881ddb859b",
+            "collector": "intake-collector",
+            "exchange": "ex-04",
+            "at": 1800000006500,
+            "outcome": "unconfirmed",
+            "terminal": "accepted",
+            "codes": [
+              "purpose-basis-missing"
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

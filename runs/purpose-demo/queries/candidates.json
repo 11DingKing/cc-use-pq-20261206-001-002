@@ -1,0 +1,135 @@
+[
+  {
+    "id": "initial-purpose",
+    "digest": "d775aab96a702b86cce1d6937530952a18be70b602fca38b71996edebab1e9ad",
+    "stagedAt": null,
+    "fieldsByRoute": {
+      "independent-return": {
+        "enabled": true,
+        "fields": [
+          "receipt-number"
+        ],
+        "ruleIdentity": "88a980959bf1fe85c45466169c8874a6563e5ab1eebc4c4d2522f502fb7f977f"
+      },
+      "shared-intake": {
+        "enabled": true,
+        "fields": [
+          "case-number",
+          "rect-category",
+          "rect-deadline"
+        ],
+        "ruleIdentity": "49240b25eec431ed94fa421c8db6f11db78634260c95a1413fa60e245645e76f"
+      }
+    },
+    "reviews": [],
+    "release": null,
+    "currentStaged": false,
+    "currentActive": true,
+    "submittable": false,
+    "cleanReview": null
+  },
+  {
+    "id": "purpose-line-v1",
+    "digest": "d0782304f2f71f48722f0fd257261f28155303ddae2ac697e7320df37d9a9a20",
+    "stagedAt": 1800000004000,
+    "fieldsByRoute": {
+      "independent-return": {
+        "enabled": true,
+        "fields": [
+          "receipt-number"
+        ],
+        "ruleIdentity": "88a980959bf1fe85c45466169c8874a6563e5ab1eebc4c4d2522f502fb7f977f"
+      },
+      "shared-intake": {
+        "enabled": true,
+        "fields": [
+          "case-number",
+          "rect-category",
+          "rect-deadline"
+        ],
+        "ruleIdentity": "49240b25eec431ed94fa421c8db6f11db78634260c95a1413fa60e245645e76f"
+      }
+    },
+    "reviews": [
+      {
+        "digest": "68e1b73a56ff26874baa25402998a9002ab3380c0113a59337952ba0818d36a5",
+        "reviewedAt": 1800000015000,
+        "blockers": [
+          "shared-intake"
+        ],
+        "window": {
+          "from": 1800000000000,
+          "through": 1800000015000
+        },
+        "purposeChecks": [
+          {
+            "code": "purpose-basis-missing",
+            "exchanges": [
+              "ex-02",
+              "ex-04"
+            ],
+            "purpose": "rectification-notice",
+            "route": "shared-intake"
+          }
+        ]
+      },
+      {
+        "digest": "ca9a58daf8f2aad9dabb3b5a77ae88623430cbdeafc8b164652022c7f74a8e32",
+        "reviewedAt": 1800000032000,
+        "blockers": [
+          "shared-intake"
+        ],
+        "window": {
+          "from": 1800000000000,
+          "through": 1800000015000
+        },
+        "purposeChecks": []
+      }
+    ],
+    "release": null,
+    "currentStaged": false,
+    "currentActive": false,
+    "submittable": false,
+    "cleanReview": null
+  },
+  {
+    "id": "purpose-governed-v2",
+    "digest": "454586d21bec94e83bfa1ea7684f791a5fae14f5049bbe58fbf3db0fb964ac24",
+    "stagedAt": 1800000040000,
+    "fieldsByRoute": {
+      "independent-return": {
+        "enabled": true,
+        "fields": [
+          "receipt-number"
+        ],
+        "ruleIdentity": "88a980959bf1fe85c45466169c8874a6563e5ab1eebc4c4d2522f502fb7f977f"
+      },
+      "shared-intake": {
+        "enabled": true,
+        "fields": [
+          "case-number",
+          "rect-category",
+          "rect-deadline"
+        ],
+        "ruleIdentity": "49240b25eec431ed94fa421c8db6f11db78634260c95a1413fa60e245645e76f"
+      }
+    },
+    "reviews": [
+      {
+        "digest": "cf26670759473d5270354a37ce182bde4a835c24c9aba05ca87491a733a6b666",
+        "reviewedAt": 1800000045000,
+        "blockers": [],
+        "window": {
+          "from": 1800000000000,
+          "through": 1800000045000
+        },
+        "purposeChecks": []
+      }
+    ],
+    "release": null,
+    "currentStaged": true,
+    "currentActive": false,
+    "submittable": true,
+    "cleanReview": "cf26670759473d5270354a37ce182bde4a835c24c9aba05ca87491a733a6b666"
+  }
+]

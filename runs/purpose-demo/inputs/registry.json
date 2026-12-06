@@ -1,0 +1,81 @@
+{
+  "version": 1,
+  "workspace": "purpose-governed-cooperation",
+  "fields": [
+    {
+      "name": "case-number",
+      "class": "case"
+    },
+    {
+      "name": "rect-category",
+      "class": "public"
+    },
+    {
+      "name": "rect-deadline",
+      "class": "public"
+    },
+    {
+      "name": "receipt-number",
+      "class": "public"
+    },
+    {
+      "name": "internal-note",
+      "class": "restricted"
+    }
+  ],
+  "routes": [
+    {
+      "id": "shared-intake",
+      "sender": "duty-coordinator",
+      "recipient": "administrative-intake",
+      "target": {
+        "origin": "https://intake.admin.test",
+        "path": "/filing"
+      },
+      "pin": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "classes": [
+        "public",
+        "case"
+      ],
+      "mandatory": [],
+      "scenarios": [
+        "routine"
+      ]
+    },
+    {
+      "id": "independent-return",
+      "sender": "duty-coordinator",
+      "recipient": "return-desk",
+      "target": {
+        "origin": "https://return.admin.test",
+        "path": "/ack"
+      },
+      "pin": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "classes": [
+        "public"
+      ],
+      "mandatory": [],
+      "scenarios": [
+        "routine"
+      ]
+    }
+  ],
+  "collectors": [
+    {
+      "id": "intake-collector",
+      "key": "MCowBQYDK2VwAyEAR4DLdbu39JRCyquRtJP1JmPdKcymysZDND_6TWsDe9s",
+      "routes": [
+        "shared-intake",
+        "independent-return"
+      ],
+      "from": 1799999990000,
+      "until": 1800100000000
+    }
+  ],
+  "purposeAuthorities": [
+    {
+      "id": "purpose-adjudicator",
+      "key": "MCowBQYDK2VwAyEAGe7aleDrJVSHqKaM23cQ-wk_gdhc5qymyv_FedNdmSk"
+    }
+  ]
+}

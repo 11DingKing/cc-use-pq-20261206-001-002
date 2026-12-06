@@ -1,9 +1,10 @@
 import { planPreview, routeExplanation } from '../gate/inspection.js';
 import { contrast } from '../gate/compare.js';
+import { routineBrief } from '../gate/roles.js';
 import { check, hex, parse } from '../lib/format.js';
 import { registry } from '../lib/register.js';
-import { approve, dashboard, historical, loadPolicy, review, seed, stage } from '../ledger/control.js';
-import { admit, loadBatch } from '../ledger/records.js';
+import { approve, dashboard, historical, listCandidates, loadPolicy, review, seed, stage } from '../ledger/control.js';
+import { admit, admitBasis, loadBatch } from '../ledger/records.js';
 import { newStore, openStore, state } from '../ledger/store.js';
 import { timeline } from '../ledger/timeline.js';
 import { inspectIntegrity } from '../ledger/integrity.js';
@@ -54,6 +55,10 @@ export function workspace(file, clock = Date.now) {
       const now = clock();
       return db.write(now, q => admit(q, authority, raw, now));
     },
+    importBasis(raw) {
+      const now = clock();
+      return db.write(now, q => admitBasis(q, authority, raw, now));
+    },
     review(raw) {
       const now = clock();
       return db.write(now, (q, context) => review(q, authority, context, raw, now));
@@ -66,6 +71,29 @@ export function workspace(file, clock = Date.now) {
       const { digest, report, approval, reviewAt } = old(q, reference);
       return { digest, report, approval, reviewAt };
     }),
+    purposes: (reference, route = null) => db.read(q => {
+      const entry = old(q, reference);
+      const report = entry.report;
+      const routes = report.routes
+        .filter(item => !route || item.route === route)
+        .map(item => ({
+          route: item.route, recipient: item.recipient, eligible: item.eligible,
+          blocked: report.blockers.includes(item.route),
+          staticFindings: item.findings, missingScenarios: item.missing,
+          violations: item.violations, purposeMissing: item.purposeMissing,
+          purposes: item.purposes,
+        }));
+      return {
+        review: entry.digest, reviewAt: entry.reviewAt, window: report.window,
+        active: report.active, candidate: report.candidate, blockers: report.blockers,
+        basis: entry.basisRecords ?? report.purposeBases, checks: report.purposeChecks, routes,
+      };
+    }),
+    routine: (reference, route = null) => db.read(q => {
+      const entry = old(q, reference);
+      return { review: entry.digest, reviewAt: entry.reviewAt, ...routineBrief(entry.report, route) };
+    }),
+    candidates: () => db.read(q => listCandidates(q, authority)),
     compare: (before, after, route) => db.read(q => contrast(old(q, before), old(q, after), route)),
     export(reference) {
       return db.read(q => {
@@ -77,6 +105,7 @@ export function workspace(file, clock = Date.now) {
           candidate: loadPolicy(q, authority, report.candidate).document,
           review: entry.digest, reviewedAt: entry.reviewAt, stagedAt: entry.stagedAt,
           window: report.window, packets: entry.packets, bindings: entry.bindings,
+          basisBindings: entry.bindings.basis ?? [], basisPackets: entry.basisPackets ?? [],
         };
       });
     },

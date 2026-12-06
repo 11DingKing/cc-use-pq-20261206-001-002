@@ -5,4 +5,5 @@
 *.db-*
 node_modules/
 coverage/
+runs/
 .DS_Store

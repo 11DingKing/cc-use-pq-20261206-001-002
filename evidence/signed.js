@@ -1,18 +1,23 @@
 import { sign, verify } from 'node:crypto';
 import { SCENARIOS } from '../lib/register.js';
-import { bounded, bytes, check, compare, digest, distinct, hex, id, one, required, shape, stable, time } from '../lib/format.js';
+import { bounded, bytes, check, compare, digest, distinct, hex, id, one, required, shape, shapeWith, stable, time } from '../lib/format.js';
 import { trace } from './trace.js';
 
 const DOMAIN = 'case-transfer.offline-observation.v1';
 const MAX_AGE = 7 * 24 * 60 * 60 * 1000;
 
 function exchange(raw) {
-  shape(raw, ['id', 'route', 'scenario', 'capturedAt', 'hops'], 'observed exchange');
-  return {
+  // `purpose` is the handling-purpose tag carried by the transmission record.
+  // It is a observed claim only: authorization comes from an independently
+  // admitted purpose basis, never from this tag or from a receiver note.
+  shapeWith(raw, ['id', 'route', 'scenario', 'capturedAt', 'hops'], ['purpose'], 'observed exchange');
+  const record = {
     id: id(raw.id, 'exchange'), route: id(raw.route, 'observed route'),
     scenario: one(raw.scenario, SCENARIOS, 'scenario'), capturedAt: time(raw.capturedAt, 'capture time'),
     hops: trace(raw.hops),
   };
+  if (Object.hasOwn(raw, 'purpose')) record.purpose = id(raw.purpose, 'declared purpose');
+  return record;
 }
 
 function document(raw) {

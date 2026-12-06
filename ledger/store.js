@@ -3,7 +3,7 @@ import { DatabaseSync } from 'node:sqlite';
 import { check, time } from '../lib/format.js';
 
 const APP = 0x45475231;
-const SCHEMA = 1;
+const SCHEMA = 2;
 const schema = `
 CREATE TABLE policies (
   id TEXT PRIMARY KEY,
@@ -33,6 +33,20 @@ CREATE TABLE batches (
   UNIQUE (collector, name)
 ) STRICT;
 CREATE INDEX batch_window ON batches(policy, first_capture, last_capture);
+CREATE TABLE purpose_bases (
+  digest TEXT PRIMARY KEY,
+  authority TEXT NOT NULL,
+  name TEXT NOT NULL,
+  route TEXT NOT NULL,
+  purpose TEXT NOT NULL,
+  issued INTEGER NOT NULL,
+  arrived INTEGER NOT NULL,
+  valid_from INTEGER NOT NULL,
+  valid_until INTEGER NOT NULL,
+  document TEXT NOT NULL,
+  UNIQUE (authority, name)
+) STRICT;
+CREATE INDEX basis_route_purpose ON purpose_bases(route, purpose, arrived);
 CREATE TABLE exchanges (
   collector TEXT NOT NULL,
   identifier TEXT NOT NULL,

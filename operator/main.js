@@ -45,9 +45,13 @@ const operations = {
     api.explain(a.review, a.route, a.scenario ?? null, numeric(a.after ?? '0', 'after'), numeric(a.limit ?? '32', 'limit')) },
   stage: { required: ['input'], run: (api, a) => api.stage(readDocument(a.input)) },
   import: { required: ['input'], run: (api, a) => api.import(readDocument(a.input, 2_000_000)) },
+  basis: { required: ['input'], run: (api, a) => api.importBasis(readDocument(a.input, 1_000_000)) },
   review: { required: ['input'], run: (api, a) => api.review(readDocument(a.input)) },
   approve: { required: ['input'], run: (api, a) => api.approve(readDocument(a.input)) },
   report: { required: ['review'], run: (api, a) => api.report(a.review) },
+  purposes: { required: ['review'], optional: ['route'], run: (api, a) => api.purposes(a.review, a.route ?? null) },
+  routine: { required: ['review'], optional: ['route'], run: (api, a) => api.routine(a.review, a.route ?? null) },
+  candidates: { run: api => api.candidates() },
   compare: { required: ['before', 'review', 'route'], run: (api, a) => api.compare(a.before, a.review, a.route) },
   export: { required: ['review'], run: (api, a) => api.export(a.review) },
   observations: { required: ['batch'], run: (api, a) => api.observations(a.batch) },
@@ -67,7 +71,12 @@ function help() {
   return `Usage: node operator/main.js <command> [options]\n` +
     '  init --db FILE --registry FILE --baseline FILE\n' +
     '  verify-package --input FILE --anchors FILE\n' +
-    `  ${Object.keys(operations).join(', ')} use --db FILE\n`;
+    `  ${Object.keys(operations).join(', ')} use --db FILE\n` +
+    '\nPurpose governance:\n' +
+    '  basis --input FILE                 admit a signed independent purpose basis\n' +
+    '  purposes --review DIGEST [--route ID]  how approved purposes shape field decisions and cross-checks\n' +
+    '  routine --review DIGEST [--route ID]   minimized routine-verifier projection (no other-purpose notes)\n' +
+    '  candidates                         every staged candidate version and whether a review clears it\n';
 }
 
 function action([command, ...rest]) {

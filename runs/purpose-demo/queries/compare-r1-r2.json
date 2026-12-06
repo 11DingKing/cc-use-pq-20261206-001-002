@@ -1,0 +1,57 @@
+{
+  "route": "shared-intake",
+  "earlier": "68e1b73a56ff26874baa25402998a9002ab3380c0113a59337952ba0818d36a5",
+  "current": "ca9a58daf8f2aad9dabb3b5a77ae88623430cbdeafc8b164652022c7f74a8e32",
+  "earlierPolicy": "d0782304f2f71f48722f0fd257261f28155303ddae2ac697e7320df37d9a9a20",
+  "currentPolicy": "d0782304f2f71f48722f0fd257261f28155303ddae2ac697e7320df37d9a9a20",
+  "noLongerObserved": [
+    {
+      "code": "purpose-basis-missing",
+      "details": [
+        "rectification-notice"
+      ],
+      "hop": 0
+    }
+  ],
+  "continuing": [],
+  "newFindings": [
+    {
+      "code": "purpose-field-excess",
+      "details": [
+        "case-number"
+      ],
+      "hop": 0
+    }
+  ],
+  "scenarios": [
+    {
+      "scenario": "routine",
+      "before": "observed-safe",
+      "after": "violation",
+      "status": "issue-observed",
+      "observations": [
+        {
+          "batch": "5b7362ec62695591e77f209b68411250f79c1bb4cbe41e6a617a8a9d2a13c5b7",
+          "exchange": "ex-01",
+          "outcome": "confirmed"
+        },
+        {
+          "batch": "5b7362ec62695591e77f209b68411250f79c1bb4cbe41e6a617a8a9d2a13c5b7",
+          "exchange": "ex-02",
+          "outcome": "confirmed"
+        },
+        {
+          "batch": "5b7362ec62695591e77f209b68411250f79c1bb4cbe41e6a617a8a9d2a13c5b7",
+          "exchange": "ex-03",
+          "outcome": "confirmed"
+        },
+        {
+          "batch": "69463ac5193a1701caa0e5c37d6a6099cd000f6dbb2b185ad806e1881ddb859b",
+          "exchange": "ex-04",
+          "outcome": "violation"
+        }
+      ]
+    }
+  ],
+  "publishable": false
+}

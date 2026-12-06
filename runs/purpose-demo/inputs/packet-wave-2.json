@@ -1,0 +1,77 @@
+{
+  "body": {
+    "version": 1,
+    "id": "wave-interleaved-2",
+    "registry": "a3d60797668d679d12aebe5e4d20f5cd93459141e5fa3e0dd900b28e9c8f8e57",
+    "collector": "intake-collector",
+    "policy": "d0782304f2f71f48722f0fd257261f28155303ddae2ac697e7320df37d9a9a20",
+    "issuedAt": 1800000012000,
+    "exchanges": [
+      {
+        "id": "ex-04",
+        "route": "shared-intake",
+        "scenario": "routine",
+        "capturedAt": 1800000006500,
+        "hops": [
+          {
+            "target": {
+              "origin": "https://intake.admin.test",
+              "path": "/filing"
+            },
+            "method": "POST",
+            "elapsedMs": 1,
+            "state": "transmitted",
+            "tls": {
+              "version": "1.3",
+              "pin": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+              "peerVerified": true,
+              "clientVerified": true
+            },
+            "fields": [
+              "case-number",
+              "rect-category",
+              "rect-deadline"
+            ],
+            "response": {
+              "result": "accepted",
+              "next": null
+            }
+          }
+        ],
+        "purpose": "rectification-notice"
+      },
+      {
+        "id": "ex-05",
+        "route": "independent-return",
+        "scenario": "routine",
+        "capturedAt": 1800000007000,
+        "hops": [
+          {
+            "target": {
+              "origin": "https://return.admin.test",
+              "path": "/ack"
+            },
+            "method": "POST",
+            "elapsedMs": 1,
+            "state": "transmitted",
+            "tls": {
+              "version": "1.3",
+              "pin": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+              "peerVerified": true,
+              "clientVerified": true
+            },
+            "fields": [
+              "receipt-number"
+            ],
+            "response": {
+              "result": "accepted",
+              "next": null
+            }
+          }
+        ],
+        "purpose": "return-receipt"
+      }
+    ]
+  },
+  "signature": "arJnQgfdKoS76C97-reT5Mnz1O1Od8pWAsqt62724vxhrsMTo7yLGYOw7sRud4BrFcK5CmM4NTQMJv0rf9LkBg"
+}

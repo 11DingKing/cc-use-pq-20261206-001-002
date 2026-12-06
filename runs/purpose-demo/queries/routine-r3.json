@@ -1,0 +1,74 @@
+{
+  "review": "cf26670759473d5270354a37ce182bde4a835c24c9aba05ca87491a733a6b666",
+  "reviewAt": 1800000045000,
+  "role": "routine-verifier",
+  "projection": "routine-scenario facts only; purpose basis notes, field allowlists and finding details are withheld",
+  "window": {
+    "from": 1800000000000,
+    "through": 1800000045000
+  },
+  "blockers": [],
+  "routes": [
+    {
+      "route": "independent-return",
+      "recipient": "return-desk",
+      "blocked": false,
+      "routine": {
+        "required": true,
+        "status": "observed-safe",
+        "sample": 1,
+        "tally": {
+          "confirmed": 1,
+          "unconfirmed": 0,
+          "violation": 0
+        },
+        "entries": [
+          {
+            "batch": "256704973eca02624507008c021ea54fb26f65c333c4e2b507eb0f120026f990",
+            "collector": "intake-collector",
+            "exchange": "ok-03",
+            "at": 1800000042000,
+            "outcome": "confirmed",
+            "terminal": "accepted",
+            "codes": []
+          }
+        ]
+      }
+    },
+    {
+      "route": "shared-intake",
+      "recipient": "administrative-intake",
+      "blocked": false,
+      "routine": {
+        "required": true,
+        "status": "observed-safe",
+        "sample": 2,
+        "tally": {
+          "confirmed": 2,
+          "unconfirmed": 0,
+          "violation": 0
+        },
+        "entries": [
+          {
+            "batch": "256704973eca02624507008c021ea54fb26f65c333c4e2b507eb0f120026f990",
+            "collector": "intake-collector",
+            "exchange": "ok-01",
+            "at": 1800000041000,
+            "outcome": "confirmed",
+            "terminal": "accepted",
+            "codes": []
+          },
+          {
+            "batch": "256704973eca02624507008c021ea54fb26f65c333c4e2b507eb0f120026f990",
+            "collector": "intake-collector",
+            "exchange": "ok-02",
+            "at": 1800000041500,
+            "outcome": "confirmed",
+            "terminal": "accepted",
+            "codes": []
+          }
+        ]
+      }
+    }
+  ]
+}

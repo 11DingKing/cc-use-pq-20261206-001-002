@@ -1,6 +1,7 @@
 import { minimumTls, sameDestination } from '../lib/endpoint.js';
 import { compare } from '../lib/format.js';
 import { hasTransmission, terminalState } from '../evidence/trace.js';
+import { PURPOSE_GAP_CODE, purposeDescriptor, purposeHopDecision } from './purpose.js';
 
 function result(code, details = []) {
   return { code, details: details.slice().sort(compare) };
@@ -24,7 +25,7 @@ export function staticFindings(authority, route, rule) {
   return findings;
 }
 
-function transmittedHop(authority, route, rule, hop) {
+function transmittedHop(authority, route, rule, hop, resolved, decisions) {
   const problems = [];
   if (!sameDestination(route.target, hop.target)) problems.push(result('unexpected-destination'));
   if (!rule?.enabled) problems.push(result('disabled-rule-transmitted'));
@@ -37,6 +38,18 @@ function transmittedHop(authority, route, rule, hop) {
   if (excessive.length) problems.push(result('unauthorized-field', excessive));
   const unconfigured = hop.fields.filter(field => !rule?.fields.includes(field));
   if (unconfigured.length) problems.push(result('unexpected-field', unconfigured));
+  if (resolved?.claim) {
+    // Purpose-qualified decision: an independent basis replaces the route-wide
+    // required set for this transmission and narrows the sendable set. A claim
+    // without a basis records the gap in judge(); the line-level mandatory
+    // check must not fabricate a requirement for a claimed other purpose.
+    const purpose = purposeHopDecision(resolved, hop);
+    if (purpose.decision) decisions.push(purpose.decision);
+    problems.push(...purpose.findings);
+  } else if (hop.response.result === 'accepted') {
+    const missing = route.mandatory.filter(field => !hop.fields.includes(field));
+    if (missing.length) problems.push(result('missing-required-field', missing));
+  }
   return problems;
 }
 
@@ -48,21 +61,35 @@ function firstHop(route, rule, observed) {
   return notes;
 }
 
-export function judge(authority, route, rule, observed) {
+export function judge(authority, route, rule, observed, resolved = null) {
+  const purpose = resolved ?? { claim: null, basis: null };
+  const decisions = [];
   const findings = firstHop(route, rule, observed).map(item => ({ ...item, hop: 0 }));
   for (const [index, hop] of observed.hops.entries()) {
     if (hop.state !== 'transmitted') continue;
-    const issues = transmittedHop(authority, route, rule, hop);
+    const issues = transmittedHop(authority, route, rule, hop, purpose, decisions);
     for (const issue of issues) findings.push({ ...issue, hop: index });
-    if (hop.response.result === 'accepted') {
-      const missing = route.mandatory.filter(field => !hop.fields.includes(field));
-      if (missing.length) findings.push({ ...result('missing-required-field', missing), hop: index });
-    }
+  }
+  if (purpose.claim && !purpose.basis) {
+    findings.push({ ...result(PURPOSE_GAP_CODE, [purpose.claim]), hop: 0 });
   }
   const terminal = terminalState(observed.hops);
-  if (findings.length) return { outcome: 'violation', terminal, findings };
-  if (terminal !== 'accepted' || observed.hops.length !== 1) {
-    return { outcome: 'unconfirmed', terminal, findings, exposed: hasTransmission(observed.hops) };
+  const descriptor = purposeDescriptor(purpose, decisions);
+  const observedFields = observed.hops
+    .filter(hop => hop.state === 'transmitted')
+    .map(hop => [...hop.fields]);
+  const hardFindings = findings.filter(finding => finding.code !== PURPOSE_GAP_CODE);
+  const exposed = hasTransmission(observed.hops);
+  if (hardFindings.length) {
+    return { outcome: 'violation', terminal, findings, exposed, purpose: descriptor, observedFields };
   }
-  return { outcome: 'confirmed', terminal, findings };
+  if (terminal !== 'accepted' || observed.hops.length !== 1) {
+    return { outcome: 'unconfirmed', terminal, findings, exposed, purpose: descriptor, observedFields };
+  }
+  if (findings.some(finding => finding.code === PURPOSE_GAP_CODE)) {
+    // Unknown purpose with no independent basis: the network facts are retained,
+    // but the record can never be counted as a compliant sample.
+    return { outcome: 'unconfirmed', terminal, findings, exposed, purpose: descriptor, observedFields };
+  }
+  return { outcome: 'confirmed', terminal, findings, purpose: descriptor, observedFields };
 }

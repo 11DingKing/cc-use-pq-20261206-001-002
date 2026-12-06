@@ -1,8 +1,9 @@
 import { evaluate, MAX_OBSERVATIONS, windowBounds } from '../gate/review.js';
 import { registry } from '../lib/register.js';
 import { policy } from '../lib/policy.js';
-import { bounded, check, compare, distinct, hex, id, one, shape, time } from '../lib/format.js';
+import { bounded, check, compare, distinct, hex, id, one, shape, shapeWith, time } from '../lib/format.js';
 import { verifyBatch } from './signed.js';
+import { verifyBasis } from './basis.js';
 
 function reviewSide(raw, name, loaded, expectedPolicy, scope, lowerBound, used) {
   const list = distinct(bounded(raw, MAX_OBSERVATIONS, name).map(pair => {
@@ -22,8 +23,8 @@ function reviewSide(raw, name, loaded, expectedPolicy, scope, lowerBound, used) 
 }
 
 export function verifyReviewPackage(raw, expected) {
-  shape(raw, ['version', 'registry', 'active', 'candidate', 'review', 'reviewedAt', 'stagedAt', 'window',
-    'bindings', 'packets'], 'review package');
+  shapeWith(raw, ['version', 'registry', 'active', 'candidate', 'review', 'reviewedAt', 'stagedAt', 'window',
+    'bindings', 'packets'], ['basisBindings', 'basisPackets'], 'review package');
   shape(expected, ['registry', 'review'], 'independently recorded anchors');
   one(raw.version, [1], 'review package version');
   const authority = registry(raw.registry);
@@ -35,7 +36,9 @@ export function verifyReviewPackage(raw, expected) {
   const window = windowBounds(raw.window.from, raw.window.through, raw.reviewedAt, false);
   const stagedAt = time(raw.stagedAt, 'staging time');
   check(stagedAt <= raw.reviewedAt, 'proof-window', 'Staging time is later than the original review');
-  shape(raw.bindings, ['active', 'candidate'], 'proof input references');
+  shapeWith(raw.bindings, ['active', 'candidate'], ['basis'], 'proof input references');
+  const basisBindings = Array.isArray(raw.basisBindings) ? raw.basisBindings
+    : (Array.isArray(raw.bindings.basis) ? raw.bindings.basis : []);
   const envelopes = distinct(bounded(raw.packets, MAX_OBSERVATIONS, 'signed packets').map(value =>
     verifyBatch(value, authority)), item => item.digest, 'signed packets');
   const seen = new Set();
@@ -56,7 +59,19 @@ export function verifyReviewPackage(raw, expected) {
       Math.max(window.from, stagedAt), used),
   };
   check(used.size === loaded.size, 'proof-extra', 'Package contains unrelated batches');
-  const rebuilt = evaluate(authority, active, candidate, window, observations, stagedAt);
+  const basisEnvelopes = distinct(bounded(raw.basisPackets ?? [], 16, 'purpose basis packets').map(value =>
+    verifyBasis(value, authority)), item => item.digest, 'purpose basis packets');
+  const basisLoaded = new Map(basisEnvelopes.map(item => [item.digest, item]));
+  const basisView = basisBindings.map(digest => {
+    const envelope = basisLoaded.get(hex(digest, 'basis binding digest'));
+    check(envelope, 'proof-basis', 'Referenced purpose basis is missing from the package');
+    check(envelope.body.issuedAt <= raw.reviewedAt, 'proof-window', 'Basis was issued after the original review');
+    return envelope;
+  });
+  check(basisEnvelopes.length === basisView.length &&
+    new Set(basisView.map(item => item.digest)).size === basisView.length,
+    'proof-basis-extra', 'Package contains unrelated or repeated purpose bases');
+  const rebuilt = evaluate(authority, active, candidate, window, observations, stagedAt, basisView);
   check(rebuilt.digest === expected.review, 'proof-review', 'Reconstructed result differs from the trusted review');
-  return { digest: rebuilt.digest, report: rebuilt.report, packets: used.size };
+  return { digest: rebuilt.digest, report: rebuilt.report, packets: used.size, bases: basisView.length };
 }

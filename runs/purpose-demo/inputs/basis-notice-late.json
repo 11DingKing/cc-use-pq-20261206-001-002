@@ -1,0 +1,22 @@
+{
+  "body": {
+    "version": 1,
+    "id": "basis-rectification-notice-001",
+    "authority": "purpose-adjudicator",
+    "route": "shared-intake",
+    "purpose": "rectification-notice",
+    "issuedAt": 1800000001200,
+    "from": 1799999990000,
+    "until": 1800000600000,
+    "fields": [
+      "rect-category",
+      "rect-deadline"
+    ],
+    "mandatory": [
+      "rect-category",
+      "rect-deadline"
+    ],
+    "note": "整改通知用途核定：仅可见整改类别与期限；NOTE-MARKER-7Q2X 该内部说明不对普通例行验证角色展开。"
+  },
+  "signature": "UwL5t8ECix7SoMF7Di4FAV_ShRBiX5C47akznKV3uWVLagbWZxP9bA5QlIsh2sV-JPu0QJgApNIITQ3e6llgCw"
+}

@@ -1,0 +1,358 @@
+{
+  "review": "ca9a58daf8f2aad9dabb3b5a77ae88623430cbdeafc8b164652022c7f74a8e32",
+  "reviewAt": 1800000032000,
+  "window": {
+    "from": 1800000000000,
+    "through": 1800000015000
+  },
+  "active": "d775aab96a702b86cce1d6937530952a18be70b602fca38b71996edebab1e9ad",
+  "candidate": "d0782304f2f71f48722f0fd257261f28155303ddae2ac697e7320df37d9a9a20",
+  "blockers": [
+    "shared-intake"
+  ],
+  "basis": [
+    {
+      "digest": "59cf93f1bdde81c838d4510f1b43269555f6bf148f223e994263112562649027",
+      "id": "basis-full-transfer-001",
+      "authority": "purpose-adjudicator",
+      "route": "shared-intake",
+      "purpose": "full-transfer",
+      "issuedAt": 1800000001000,
+      "from": 1799999990000,
+      "until": 1800000600000,
+      "fields": [
+        "case-number"
+      ],
+      "mandatory": [
+        "case-number"
+      ],
+      "note": "完整移送用途核定：案号属职责内必需资料，仅限完整移送卷宗使用。",
+      "arrived": 1800000002000
+    },
+    {
+      "digest": "11d8795f32ff372cef30c290fb4942ac016258aecaf12f9ff40eb057163c7a1f",
+      "id": "basis-return-receipt-001",
+      "authority": "purpose-adjudicator",
+      "route": "independent-return",
+      "purpose": "return-receipt",
+      "issuedAt": 1800000001100,
+      "from": 1799999990000,
+      "until": 1800000600000,
+      "fields": [
+        "receipt-number"
+      ],
+      "mandatory": [
+        "receipt-number"
+      ],
+      "note": "独立路线回函用途核定：回执编号为该路线唯一字段。",
+      "arrived": 1800000003000
+    },
+    {
+      "digest": "e6a72ba1b1a7abcdf5108eecdb40fa9b61cd6ecc9a77fa98f50b14f2cd9760d3",
+      "id": "basis-rectification-notice-001",
+      "authority": "purpose-adjudicator",
+      "route": "shared-intake",
+      "purpose": "rectification-notice",
+      "issuedAt": 1800000001200,
+      "from": 1799999990000,
+      "until": 1800000600000,
+      "fields": [
+        "rect-category",
+        "rect-deadline"
+      ],
+      "mandatory": [
+        "rect-category",
+        "rect-deadline"
+      ],
+      "note": "整改通知用途核定：仅可见整改类别与期限；NOTE-MARKER-7Q2X 该内部说明不对普通例行验证角色展开。",
+      "arrived": 1800000030000
+    }
+  ],
+  "checks": [],
+  "routes": [
+    {
+      "route": "independent-return",
+      "recipient": "return-desk",
+      "eligible": true,
+      "blocked": false,
+      "staticFindings": [],
+      "missingScenarios": [],
+      "violations": [],
+      "purposeMissing": [],
+      "purposes": [
+        {
+          "purpose": "return-receipt",
+          "entries": [
+            {
+              "scenario": "routine",
+              "batch": "69463ac5193a1701caa0e5c37d6a6099cd000f6dbb2b185ad806e1881ddb859b",
+              "collector": "intake-collector",
+              "exchange": "ex-05",
+              "at": 1800000007000,
+              "outcome": "confirmed",
+              "terminal": "accepted",
+              "codes": [],
+              "sentFields": [
+                [
+                  "receipt-number"
+                ]
+              ],
+              "basisDigest": "11d8795f32ff372cef30c290fb4942ac016258aecaf12f9ff40eb057163c7a1f",
+              "decisions": [
+                {
+                  "sent": [
+                    "receipt-number"
+                  ],
+                  "allowed": [
+                    "receipt-number"
+                  ],
+                  "required": [
+                    "receipt-number"
+                  ],
+                  "excess": [],
+                  "missing": []
+                }
+              ]
+            }
+          ],
+          "basis": {
+            "digest": "11d8795f32ff372cef30c290fb4942ac016258aecaf12f9ff40eb057163c7a1f",
+            "id": "basis-return-receipt-001",
+            "authority": "purpose-adjudicator",
+            "route": "independent-return",
+            "purpose": "return-receipt",
+            "issuedAt": 1800000001100,
+            "from": 1799999990000,
+            "until": 1800000600000,
+            "fields": [
+              "receipt-number"
+            ],
+            "mandatory": [
+              "receipt-number"
+            ],
+            "note": "独立路线回函用途核定：回执编号为该路线唯一字段。"
+          },
+          "status": "confirmed",
+          "confirmed": 1,
+          "denied": false
+        }
+      ]
+    },
+    {
+      "route": "shared-intake",
+      "recipient": "administrative-intake",
+      "eligible": false,
+      "blocked": true,
+      "staticFindings": [],
+      "missingScenarios": [
+        "routine"
+      ],
+      "violations": [
+        "routine"
+      ],
+      "purposeMissing": [
+        {
+          "purpose": "rectification-notice",
+          "status": "violation",
+          "basis": "e6a72ba1b1a7abcdf5108eecdb40fa9b61cd6ecc9a77fa98f50b14f2cd9760d3",
+          "exchanges": [
+            "ex-02",
+            "ex-04"
+          ]
+        }
+      ],
+      "purposes": [
+        {
+          "purpose": "full-transfer",
+          "entries": [
+            {
+              "scenario": "routine",
+              "batch": "5b7362ec62695591e77f209b68411250f79c1bb4cbe41e6a617a8a9d2a13c5b7",
+              "collector": "intake-collector",
+              "exchange": "ex-01",
+              "at": 1800000005000,
+              "outcome": "confirmed",
+              "terminal": "accepted",
+              "codes": [],
+              "sentFields": [
+                [
+                  "case-number"
+                ]
+              ],
+              "basisDigest": "59cf93f1bdde81c838d4510f1b43269555f6bf148f223e994263112562649027",
+              "decisions": [
+                {
+                  "sent": [
+                    "case-number"
+                  ],
+                  "allowed": [
+                    "case-number"
+                  ],
+                  "required": [
+                    "case-number"
+                  ],
+                  "excess": [],
+                  "missing": []
+                }
+              ]
+            },
+            {
+              "scenario": "routine",
+              "batch": "5b7362ec62695591e77f209b68411250f79c1bb4cbe41e6a617a8a9d2a13c5b7",
+              "collector": "intake-collector",
+              "exchange": "ex-03",
+              "at": 1800000006000,
+              "outcome": "confirmed",
+              "terminal": "accepted",
+              "codes": [],
+              "sentFields": [
+                [
+                  "case-number"
+                ]
+              ],
+              "basisDigest": "59cf93f1bdde81c838d4510f1b43269555f6bf148f223e994263112562649027",
+              "decisions": [
+                {
+                  "sent": [
+                    "case-number"
+                  ],
+                  "allowed": [
+                    "case-number"
+                  ],
+                  "required": [
+                    "case-number"
+                  ],
+                  "excess": [],
+                  "missing": []
+                }
+              ]
+            }
+          ],
+          "basis": {
+            "digest": "59cf93f1bdde81c838d4510f1b43269555f6bf148f223e994263112562649027",
+            "id": "basis-full-transfer-001",
+            "authority": "purpose-adjudicator",
+            "route": "shared-intake",
+            "purpose": "full-transfer",
+            "issuedAt": 1800000001000,
+            "from": 1799999990000,
+            "until": 1800000600000,
+            "fields": [
+              "case-number"
+            ],
+            "mandatory": [
+              "case-number"
+            ],
+            "note": "完整移送用途核定：案号属职责内必需资料，仅限完整移送卷宗使用。"
+          },
+          "status": "confirmed",
+          "confirmed": 2,
+          "denied": false
+        },
+        {
+          "purpose": "rectification-notice",
+          "entries": [
+            {
+              "scenario": "routine",
+              "batch": "5b7362ec62695591e77f209b68411250f79c1bb4cbe41e6a617a8a9d2a13c5b7",
+              "collector": "intake-collector",
+              "exchange": "ex-02",
+              "at": 1800000005500,
+              "outcome": "confirmed",
+              "terminal": "accepted",
+              "codes": [],
+              "sentFields": [
+                [
+                  "rect-category",
+                  "rect-deadline"
+                ]
+              ],
+              "basisDigest": "e6a72ba1b1a7abcdf5108eecdb40fa9b61cd6ecc9a77fa98f50b14f2cd9760d3",
+              "decisions": [
+                {
+                  "sent": [
+                    "rect-category",
+                    "rect-deadline"
+                  ],
+                  "allowed": [
+                    "rect-category",
+                    "rect-deadline"
+                  ],
+                  "required": [
+                    "rect-category",
+                    "rect-deadline"
+                  ],
+                  "excess": [],
+                  "missing": []
+                }
+              ]
+            },
+            {
+              "scenario": "routine",
+              "batch": "69463ac5193a1701caa0e5c37d6a6099cd000f6dbb2b185ad806e1881ddb859b",
+              "collector": "intake-collector",
+              "exchange": "ex-04",
+              "at": 1800000006500,
+              "outcome": "violation",
+              "terminal": "accepted",
+              "codes": [
+                "purpose-field-excess"
+              ],
+              "sentFields": [
+                [
+                  "case-number",
+                  "rect-category",
+                  "rect-deadline"
+                ]
+              ],
+              "basisDigest": "e6a72ba1b1a7abcdf5108eecdb40fa9b61cd6ecc9a77fa98f50b14f2cd9760d3",
+              "decisions": [
+                {
+                  "sent": [
+                    "case-number",
+                    "rect-category",
+                    "rect-deadline"
+                  ],
+                  "allowed": [
+                    "rect-category",
+                    "rect-deadline"
+                  ],
+                  "required": [
+                    "rect-category",
+                    "rect-deadline"
+                  ],
+                  "excess": [
+                    "case-number"
+                  ],
+                  "missing": []
+                }
+              ]
+            }
+          ],
+          "basis": {
+            "digest": "e6a72ba1b1a7abcdf5108eecdb40fa9b61cd6ecc9a77fa98f50b14f2cd9760d3",
+            "id": "basis-rectification-notice-001",
+            "authority": "purpose-adjudicator",
+            "route": "shared-intake",
+            "purpose": "rectification-notice",
+            "issuedAt": 1800000001200,
+            "from": 1799999990000,
+            "until": 1800000600000,
+            "fields": [
+              "rect-category",
+              "rect-deadline"
+            ],
+            "mandatory": [
+              "rect-category",
+              "rect-deadline"
+            ],
+            "note": "整改通知用途核定：仅可见整改类别与期限；NOTE-MARKER-7Q2X 该内部说明不对普通例行验证角色展开。"
+          },
+          "status": "violation",
+          "confirmed": 1,
+          "denied": true
+        }
+      ]
+    }
+  ]
+}

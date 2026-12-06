@@ -1,0 +1,38 @@
+{
+  "version": 1,
+  "id": "initial-purpose",
+  "rules": [
+    {
+      "route": "shared-intake",
+      "target": {
+        "origin": "https://intake.admin.test",
+        "path": "/filing"
+      },
+      "pin": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+      "method": "POST",
+      "minTls": "1.3",
+      "mutual": true,
+      "enabled": true,
+      "fields": [
+        "case-number",
+        "rect-category",
+        "rect-deadline"
+      ]
+    },
+    {
+      "route": "independent-return",
+      "target": {
+        "origin": "https://return.admin.test",
+        "path": "/ack"
+      },
+      "pin": "cccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccccc",
+      "method": "POST",
+      "minTls": "1.3",
+      "mutual": true,
+      "enabled": true,
+      "fields": [
+        "receipt-number"
+      ]
+    }
+  ]
+}

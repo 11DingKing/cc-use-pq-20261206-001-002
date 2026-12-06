@@ -1,6 +1,7 @@
 import { check, compare, digest, time } from '../lib/format.js';
 import { policiesDiffer, ruleIdentity } from '../lib/policy.js';
 import { judge, staticFindings } from './authorize.js';
+import { assemblePurposeTracks, basisSummary, indexBases, purposeChecks, resolvePurpose } from './purpose.js';
 
 const MAX_WINDOW = 48 * 60 * 60 * 1000;
 const MAX_RELEASE_AGE = 3 * 60 * 60 * 1000;
@@ -32,17 +33,23 @@ function reference(item) {
   return { batch: item.batch, collector: item.collector, exchange: item.payload.id, at: item.payload.capturedAt };
 }
 
-function routeReview(authority, route, baseline, candidate, current, earlier) {
+function routeReview(authority, route, baseline, candidate, current, earlier, basisIndex) {
   const findings = staticFindings(authority, route, candidate);
   const scenarios = [];
   const relevant = new Set([...route.scenarios, ...current.keys(), ...earlier.keys()]);
+  const candidateObservedFlat = [];
   for (const name of [...relevant].sort(compare)) {
-    const observed = (current.get(name) ?? []).map(item => ({
-      ...reference(item), ...judge(authority, route, candidate, item.payload),
-    }));
-    const previous = (earlier.get(name) ?? []).map(item => ({
-      ...reference(item), ...judge(authority, route, baseline, item.payload),
-    }));
+    const observed = (current.get(name) ?? []).map(item => {
+      const resolved = resolvePurpose(basisIndex, item.payload);
+      const judged = judge(authority, route, candidate, item.payload, resolved);
+      const entry = { ...reference(item), ...judged, scenario: name };
+      candidateObservedFlat.push(entry);
+      return entry;
+    });
+    const previous = (earlier.get(name) ?? []).map(item => {
+      const resolved = resolvePurpose(basisIndex, item.payload);
+      return { ...reference(item), ...judge(authority, route, baseline, item.payload, resolved), scenario: name };
+    });
     const sample = observed.filter(entry => entry.outcome === 'confirmed').length;
     const denied = observed.some(entry => entry.outcome === 'violation');
     const previouslySafe = previous.some(entry => entry.outcome === 'confirmed') &&
@@ -56,23 +63,30 @@ function routeReview(authority, route, baseline, candidate, current, earlier) {
   }
   const unexplained = scenarios.filter(series => series.required && series.status !== 'observed-safe');
   const violations = scenarios.filter(series => series.denied).map(series => series.name);
+  const purposes = assemblePurposeTracks(route.id, candidateObservedFlat, basisIndex);
+  const purposeMissing = purposes
+    .filter(track => track.status !== 'confirmed')
+    .map(track => ({ purpose: track.purpose, status: track.status,
+      basis: track.basis?.digest ?? null, exchanges: track.entries.map(entry => entry.exchange) }));
   return {
     route: route.id, recipient: route.recipient, previousRule: ruleIdentity(baseline), proposedRule: ruleIdentity(candidate),
     findings, scenarios, violations, missing: unexplained.map(series => series.name),
-    eligible: !findings.length && !unexplained.length && !violations.length,
+    purposes, purposeMissing,
+    eligible: !findings.length && !unexplained.length && !violations.length && purposeMissing.length === 0,
   };
 }
 
-export function evaluate(authority, active, candidate, window, observations, stagedAt) {
+export function evaluate(authority, active, candidate, window, observations, stagedAt, basisView = []) {
   check(observations.active.length + observations.candidate.length <= MAX_OBSERVATIONS,
     'review-volume', 'Choose a narrower review window');
   const all = new Set(authority.routes.keys());
   const comparison = grouping(observations.active, all);
   const incoming = grouping(observations.candidate, all);
+  const basisIndex = indexBases(basisView);
   const changed = policiesDiffer(active, candidate, authority);
   const routes = [...authority.routes.values()].map(route =>
     routeReview(authority, route, active.rules.get(route.id), candidate.rules.get(route.id),
-      incoming.get(route.id) ?? new Map(), comparison.get(route.id) ?? new Map()));
+      incoming.get(route.id) ?? new Map(), comparison.get(route.id) ?? new Map(), basisIndex));
   const required = new Set(changed);
   // Even an unchanged route blocks if the candidate run reports a forbidden transmission.
   const blockers = routes.flatMap(route => {
@@ -86,6 +100,8 @@ export function evaluate(authority, active, candidate, window, observations, sta
   const report = {
     registry: authority.digest, active: active.digest, candidate: candidate.digest,
     window, stagedAt, changed, blockers, routes,
+    purposeBases: (basisView ?? []).map(basisSummary).sort((a, b) => compare(a.digest, b.digest)),
+    purposeChecks: purposeChecks(routes, candidate),
   };
   return { report, digest: digest(report) };
 }

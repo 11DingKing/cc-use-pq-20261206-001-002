@@ -1,5 +1,6 @@
 import { MAX_OBSERVATIONS } from '../gate/review.js';
 import { verifyArrival, verifyBatch } from '../evidence/signed.js';
+import { verifyBasis, verifyBasisArrival } from '../evidence/basis.js';
 import { check, compare, hex, parse, stable } from '../lib/format.js';
 import { event } from './timeline.js';
 
@@ -91,4 +92,44 @@ export function retake(q, authorization, bindings, policy, window, stage, cache 
   });
   return found.sort((left, right) => left.payload.capturedAt - right.payload.capturedAt ||
     compare(left.collector, right.collector) || compare(left.payload.id, right.payload.id));
+}
+
+export function admitBasis(q, authorized, raw, at) {
+  const verified = verifyBasis(raw, authorized);
+  verifyBasisArrival(verified, at);
+  const { body, digest } = verified;
+  const old = q.get('SELECT digest FROM purpose_bases WHERE authority=? AND name=?', body.authority, body.id);
+  if (old) {
+    check(old.digest === digest, 'basis-conflict', 'Purpose basis identifier already refers to a different signed document');
+    loadBasis(q, authorized, old.digest);
+    return { digest, duplicate: true, route: body.route, purpose: body.purpose };
+  }
+  q.run('INSERT INTO purpose_bases VALUES (?,?,?,?,?,?,?,?,?,?)', digest, body.authority, body.id,
+    body.route, body.purpose, body.issuedAt, at, body.from, body.until, stable(verified.packet));
+  event(q, at, 'basis-admitted', digest,
+    { authority: body.authority, id: body.id, route: body.route, purpose: body.purpose });
+  return { digest, duplicate: false, route: body.route, purpose: body.purpose };
+}
+
+export function loadBasis(q, authorized, reference) {
+  const row = q.get('SELECT * FROM purpose_bases WHERE digest=?', hex(reference, 'purpose basis digest'));
+  check(row, 'basis-missing', 'Recorded purpose basis is absent');
+  const checked = verifyBasis(parse(row.document, 'stored purpose basis'), authorized);
+  const { body } = checked;
+  check(checked.digest === row.digest && body.authority === row.authority && body.id === row.name &&
+    body.route === row.route && body.purpose === row.purpose && body.issuedAt === row.issued &&
+    body.from === row.valid_from && body.until === row.valid_until && body.issuedAt <= row.arrived,
+    'basis-integrity', 'Stored purpose basis does not match its registered context');
+  return { ...checked, arrived: row.arrived };
+}
+
+// Bases visible to a review taken at `at`: admission time is the evidence
+// arrival boundary, so a basis admitted after the review cannot change it.
+export function selectBases(q, authorization, at) {
+  const rows = q.all('SELECT digest FROM purpose_bases WHERE arrived<=? ORDER BY arrived, digest', at);
+  return rows.map(({ digest }) => loadBasis(q, authorization, digest));
+}
+
+export function loadBases(q, authorization, digests) {
+  return digests.map(digest => loadBasis(q, authorization, digest));
 }

@@ -1,0 +1,30 @@
+{
+  "runDir": "/workspace/runs/purpose-demo",
+  "db": "/workspace/runs/purpose-demo/desk.db",
+  "registry": "a3d60797668d679d12aebe5e4d20f5cd93459141e5fa3e0dd900b28e9c8f8e57",
+  "baseline": "d775aab96a702b86cce1d6937530952a18be70b602fca38b71996edebab1e9ad",
+  "phases": {
+    "r1MissingEvidence": "68e1b73a56ff26874baa25402998a9002ab3380c0113a59337952ba0818d36a5",
+    "r2LateBasisViolation": "ca9a58daf8f2aad9dabb3b5a77ae88623430cbdeafc8b164652022c7f74a8e32",
+    "r3Cleared": "cf26670759473d5270354a37ce182bde4a835c24c9aba05ca87491a733a6b666",
+    "candidateV1": "d0782304f2f71f48722f0fd257261f28155303ddae2ac697e7320df37d9a9a20",
+    "candidateV2": "454586d21bec94e83bfa1ea7684f791a5fae14f5049bbe58fbf3db0fb964ac24",
+    "basisNotice": "e6a72ba1b1a7abcdf5108eecdb40fa9b61cd6ecc9a77fa98f50b14f2cd9760d3",
+    "journalHead": "a630a1217b35d0b35403d4f46f7c54077a91a2cabec6b0a9d0a874fbd0111f2d",
+    "blockersR1": [
+      "shared-intake"
+    ],
+    "blockersR2": [
+      "shared-intake"
+    ],
+    "blockersR3": []
+  },
+  "dutyQueries": {
+    "purposeImpact": "node operator/main.js purposes --db /workspace/runs/purpose-demo/desk.db --review 68e1b73a56ff26874baa25402998a9002ab3380c0113a59337952ba0818d36a5",
+    "purposeImpactCleared": "node operator/main.js purposes --db /workspace/runs/purpose-demo/desk.db --review cf26670759473d5270354a37ce182bde4a835c24c9aba05ca87491a733a6b666",
+    "routineVerification": "node operator/main.js routine --db /workspace/runs/purpose-demo/desk.db --review cf26670759473d5270354a37ce182bde4a835c24c9aba05ca87491a733a6b666",
+    "candidates": "node operator/main.js candidates --db /workspace/runs/purpose-demo/desk.db",
+    "originalMissingReport": "node operator/main.js report --db /workspace/runs/purpose-demo/desk.db --review 68e1b73a56ff26874baa25402998a9002ab3380c0113a59337952ba0818d36a5",
+    "compareLateBasis": "node operator/main.js compare --db /workspace/runs/purpose-demo/desk.db --before 68e1b73a56ff26874baa25402998a9002ab3380c0113a59337952ba0818d36a5 --review ca9a58daf8f2aad9dabb3b5a77ae88623430cbdeafc8b164652022c7f74a8e32 --route shared-intake"
+  }
+}
